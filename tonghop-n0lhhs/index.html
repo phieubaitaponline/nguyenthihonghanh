@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phiếu bài tập Online</title>
+<style>
+:root{--violet:#7C5CFC; --ink:#3A2E5C; --pink:#FF5D8F; --ok:#22B573; --line:#EDE7FF;}
+*{box-sizing:border-box;}
+body{margin:0; font-family:'Baloo 2','Segoe UI Rounded','SF Pro Rounded','Nunito','Segoe UI','Helvetica Neue',Arial,system-ui,sans-serif; color:var(--ink); min-height:100vh;
+  background:radial-gradient(900px 500px at 0% 0%,#FFE1EC 0%,transparent 60%),radial-gradient(900px 520px at 100% 0%,#DDF3FF 0%,transparent 60%),
+  radial-gradient(900px 600px at 50% 110%,#E7FFE9 0%,transparent 60%),#FBF8FF;}
+.man{display:none;} .man.on{display:block; animation:vao .25s ease;}
+@keyframes vao{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:none;}}
+.teacher{display:flex; align-items:center; gap:12px; background:rgba(255,255,255,.95); border:2px solid #fff; border-radius:20px; padding:10px 16px 10px 10px;
+  box-shadow:0 8px 22px rgba(124,92,252,.15); text-align:left; max-width:340px;}
+.teacher img{flex:0 0 auto; width:76px; height:76px; border-radius:50%; object-fit:cover; object-position:50% 30%; border:3px solid #fff; box-shadow:0 0 0 3px var(--pink);}
+.tinfo{font-size:.82rem; line-height:1.45; font-weight:600;} .tinfo b{display:block; font-size:.9rem; font-weight:800; color:var(--violet); margin-bottom:1px;}
+.tinfo a{color:inherit; text-decoration:none;}
+.noibo{display:inline-block; color:#C62828; background:#FFF5F5; border:2px solid #E53935; border-radius:8px; padding:5px 14px; font-weight:800; font-size:.86rem;
+  letter-spacing:.4px; text-transform:uppercase; transform:rotate(-2deg); box-shadow:0 3px 8px rgba(229,57,53,.15);}
+/* ---- bìa ---- */
+#bia{min-height:100vh; display:none; align-items:center; justify-content:center; padding:24px 16px; position:relative; overflow:hidden;}
+#bia.on{display:flex;}
+.trang-tri{position:absolute; font-weight:800; opacity:.16; pointer-events:none; user-select:none;}
+.bia-hop{position:relative; width:min(980px,100%); display:grid; grid-template-columns:1.1fr .9fr; gap:26px; align-items:center;}
+.bia-trai h1{font-size:3.2rem; line-height:1.05; margin:14px 0 10px; background:linear-gradient(135deg,#6C5CE7,#FF5D8F); -webkit-background-clip:text; background-clip:text; color:transparent;}
+.bia-trai p{font-size:1.1rem; font-weight:700; color:#6B5F8A; margin:0 0 16px;}
+.huy{display:flex; flex-wrap:wrap; gap:10px; margin-top:6px;} .huy span{background:#fff; border-radius:999px; padding:6px 14px; font-weight:800; font-size:.9rem; box-shadow:0 4px 12px rgba(124,92,252,.12);}
+.the-vao{background:rgba(255,255,255,.96); border:2px solid #fff; border-radius:26px; padding:24px 22px; box-shadow:0 14px 36px rgba(124,92,252,.2);}
+.the-vao h2{margin:0 0 14px; font-size:1.4rem; color:var(--violet);}
+.o{display:flex; flex-direction:column; gap:5px; font-weight:800; font-size:.95rem; margin-bottom:12px;}
+.o input{font:inherit; font-size:1.08rem; padding:11px 14px; border:2px solid var(--line); border-radius:14px; background:#fff; color:var(--ink);}
+.o input:focus{outline:none; border-color:var(--violet);}
+.nut{font:inherit; font-weight:800; font-size:1.15rem; border:none; border-radius:16px; padding:13px 22px; cursor:pointer; color:#fff; width:100%;
+  background:linear-gradient(135deg,#6C5CE7,#3AB0FF); box-shadow:0 6px 0 #4A3EC0;} .nut:active{transform:translateY(3px); box-shadow:0 3px 0 #4A3EC0;}
+.loi{min-height:1.3em; color:#D93653; font-weight:800; font-size:.92rem; margin:2px 0 10px;}
+/* ---- thanh trên ---- */
+.tren{display:flex; align-items:center; gap:14px; flex-wrap:wrap; padding:14px 22px; position:sticky; top:0; z-index:20;
+  background:rgba(255,255,255,.86); backdrop-filter:blur(8px); border-bottom:2px solid #fff; box-shadow:0 4px 16px rgba(124,92,252,.08);}
+.lui{display:inline-flex; align-items:center; gap:6px; background:#fff; color:var(--violet); font:inherit; font-weight:800; border:2px solid var(--violet);
+  border-radius:999px; padding:8px 16px; cursor:pointer; font-size:1rem;} .lui:hover{background:var(--violet); color:#fff;}
+.tren .ten-hs{font-weight:800;} .tren .ten-hs small{display:block; font-weight:700; color:#8A80A8; font-size:.82rem;}
+.tren .gian{flex:1;}
+.tren .teacher{padding:6px 12px 6px 6px; border-radius:16px; box-shadow:none; border-color:var(--line);} .tren .teacher img{width:46px; height:46px;}
+.tren .tinfo{font-size:.74rem;} .tren .tinfo b{font-size:.78rem;}
+main{max-width:1100px; margin:0 auto; padding:18px 16px 50px;}
+h2.tieu{font-size:1.7rem; margin:6px 4px 14px;}
+/* ---- chọn môn ---- */
+.tab-lop{display:flex; flex-wrap:wrap; gap:10px; margin:0 4px 16px;}
+.tab-lop button{font:inherit; font-weight:800; font-size:1.05rem; border:2px solid var(--line); background:#fff; color:var(--ink); border-radius:999px; padding:8px 18px; cursor:pointer;}
+.tab-lop button.on{background:linear-gradient(135deg,#6C5CE7,#3AB0FF); color:#fff; border-color:transparent; box-shadow:0 5px 14px rgba(108,92,231,.3);}
+.mon-luoi{display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:18px;}
+.mon{background:#fff; border:2px solid #fff; border-radius:22px; box-shadow:0 10px 26px rgba(124,92,252,.14); overflow:hidden; cursor:pointer; text-align:left;
+  font:inherit; color:inherit; padding:0; transition:transform .12s, box-shadow .12s;}
+.mon:hover{transform:translateY(-4px); box-shadow:0 16px 32px rgba(124,92,252,.22);}
+.mon svg{display:block; width:100%; height:auto;}
+.mon .noi{padding:12px 16px 16px;} .mon h3{margin:0 0 6px; font-size:1.3rem;}
+.thanh{height:10px; background:#EFEAFF; border-radius:999px; overflow:hidden;} .thanh i{display:block; height:100%; width:0; background:linear-gradient(90deg,#22B573,#7BD9A6); border-radius:999px;}
+.mon .so{font-size:.86rem; font-weight:700; color:#8A80A8; margin-top:6px;}
+/* ---- danh sách ---- */
+.dau-mon{display:flex; align-items:center; gap:16px; background:#fff; border-radius:22px; padding:12px 16px; box-shadow:0 8px 22px rgba(124,92,252,.12); margin-bottom:14px;}
+.dau-mon .hinh{width:130px; flex:0 0 auto;} .dau-mon .hinh svg{width:100%; height:auto; display:block;}
+.dau-mon h2{margin:0 0 6px; font-size:1.6rem;} .dau-mon .td{flex:1;}
+.dau-mon .chi{font-weight:700; color:#6B5F8A; font-size:.95rem; margin-top:6px;}
+.khoi{font-size:1.15rem; font-weight:800; color:var(--violet); margin:22px 4px 8px;}
+.on-tap{display:flex; align-items:center; gap:10px; margin:16px 0 8px; padding:8px 14px; border-radius:14px; background:linear-gradient(90deg,#FFE7D6,#FFF3C4);
+  font-weight:800; color:#B5551F; border:2px dashed #F6B07A;}
+.ds{display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:10px;}
+.muc{display:flex; align-items:center; gap:12px; background:#fff; border:2px solid var(--line); border-radius:16px; padding:10px 14px; text-decoration:none; color:var(--ink);
+  font-weight:700; transition:transform .1s, border-color .1s, box-shadow .1s;}
+.muc:hover{transform:translateY(-2px); border-color:var(--violet); box-shadow:0 6px 16px rgba(124,92,252,.18);}
+.muc .so{flex:0 0 auto; min-width:44px; height:44px; border-radius:14px; display:flex; align-items:center; justify-content:center; font-weight:800; color:#fff;
+  background:linear-gradient(135deg,#8A79E6,#7CC4F2);}
+.muc.de .so{background:linear-gradient(135deg,#EE8868,#F39AB6); font-size:.9rem;}
+.muc .so.nho{font-size:.78rem; padding:0 6px;}
+.muc.xong .so{background:linear-gradient(135deg,#3ED598,#1FB463);}
+.muc.tiep{border-color:#FFC942; box-shadow:0 0 0 3px rgba(255,201,66,.35);}
+.muc .ten{flex:1; line-height:1.3;}
+.tt{flex:0 0 auto; font-size:.8rem; font-weight:800; border-radius:999px; padding:4px 10px; white-space:nowrap;}
+.tt.nop{background:#D4EDDA; color:#1E6B34;} .tt small{font-weight:700; opacity:.85;}
+.tt i.cham{font-style:normal;}
+.tt.nop{text-align:center; line-height:1.25; padding:4px 10px;} .tt.nop small{display:block;} .tt i.cham{display:none;}  /* 05/12: số lần làm dưới điểm cao nhất */
+.muc .tts{display:flex; flex-direction:column; align-items:flex-end; gap:4px;} .tt.dang{background:#FFF3C4; color:#8A6100;} .tt.tiep{background:#FFC942; color:#5A3B00;}
+/* ---- thông báo ---- */
+.tb{position:fixed; left:50%; top:86px; transform:translate(-50%,calc(-100% - 120px)); z-index:60; width:min(520px,calc(100% - 24px)); background:#fff; border-radius:20px;
+  box-shadow:0 18px 40px rgba(58,46,92,.25); padding:16px 18px; border:3px solid #7BD9A6; transition:transform .35s cubic-bezier(.2,.9,.3,1.2), opacity .25s;
+  opacity:0; visibility:hidden; pointer-events:none;}
+.tb.hien{transform:translate(-50%,0); opacity:1; visibility:visible; pointer-events:auto;}
+.tb .d1{display:flex; align-items:center; gap:14px;} .tb .diem{flex:0 0 auto; width:74px; height:74px; border-radius:50%; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; color:#fff; font-weight:800; background:linear-gradient(135deg,#3ED598,#1FB463); line-height:1;}
+.tb .diem b{font-size:1.6rem;} .tb .diem small{font-size:.7rem; margin-top:2px;}
+.tb h4{margin:0 0 4px; font-size:1.08rem;} .tb p{margin:0; font-weight:700; color:#6B5F8A; font-size:.92rem;}
+.tb .thanh{margin-top:10px;} .tb .dong{position:absolute; right:10px; top:6px; border:none; background:none; font-size:1.3rem; cursor:pointer; color:#8A80A8;}
+footer{text-align:center; font-size:.82rem; color:#8A80A8; padding:10px 16px 26px; font-weight:600;}
+@media (max-width:860px){ .bia-hop{grid-template-columns:1fr;} .bia-trai{text-align:center;} .bia-trai .teacher{margin:0 auto;} .huy{justify-content:center;} .bia-trai h1{font-size:2.4rem;} }
+@media (max-width:700px){ .tab-lop{flex-wrap:nowrap; overflow-x:auto; margin:0 -16px 14px; padding:2px 16px 8px; scrollbar-width:none;} .tab-lop::-webkit-scrollbar{display:none;}
+  .tab-lop button{flex:0 0 auto; font-size:.95rem; padding:7px 15px;}
+  .tren{padding:10px 12px; gap:10px;} .tren .teacher{display:none;} .ds{grid-template-columns:1fr;} .dau-mon .hinh{width:90px;} .dau-mon h2{font-size:1.25rem;}
+  h2.tieu{font-size:1.35rem;} }
+</style></head>
+<body>
+<!-- ===== BÌA ===== -->
+<section class="man" id="bia">
+  <span class="trang-tri" style="left:4%;top:8%;font-size:5rem;color:#FF9A62">+</span><span class="trang-tri" style="right:6%;top:12%;font-size:4rem;color:#3FB7C9">Aa</span>
+  <span class="trang-tri" style="left:8%;bottom:10%;font-size:4.4rem;color:#6C5CE7">½</span><span class="trang-tri" style="right:10%;bottom:8%;font-size:5rem;color:#22B573">×</span>
+  <div class="bia-hop">
+    <div class="bia-trai">
+      <div class="teacher"><img src="anh/avatar.jpg" alt="Ảnh"><div class="tinfo"><b>TRƯỜNG TH VÀ THCS <span style="white-space:nowrap">HOÀ CƯỜNG</span></b><span aria-label="Họ và tên"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:1.05em;height:1.05em;vertical-align:-0.17em;margin-right:6px;fill:none;stroke:var(--violet);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>NGUYỄN THỊ HỒNG HẠNH</span><br><span><svg viewBox="0 0 24 24" aria-hidden="true" style="width:1.05em;height:1.05em;vertical-align:-0.17em;margin-right:6px;fill:none;stroke:var(--violet);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.2V16c0 1.6 2.7 3 6 3s6-1.4 6-3v-4.8"/></svg>Giáo viên lớp 3</span><br><span style="white-space:nowrap;font-size:.86em;letter-spacing:-.15px"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:1.05em;height:1.05em;vertical-align:-0.17em;margin-right:6px;fill:none;stroke:var(--violet);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg><a href="mailto:honghanhdn2010@gmail.com">honghanhdn2010@gmail.com</a></span><br><span><svg viewBox="0 0 24 24" aria-hidden="true" style="width:1.05em;height:1.05em;vertical-align:-0.17em;margin-right:6px;fill:none;stroke:var(--violet);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"><path d="M5 3.5h3.5l2 5-2.4 1.6a11 11 0 005.8 5.8l1.6-2.4 5 2V19a2 2 0 01-2 2A17 17 0 013 5.5a2 2 0 012-2z"/></svg><a href="tel:0793665762">0793 665 762</a></span></div></div>
+      <h1>Phiếu bài tập Online</h1>
+      <p>Luyện tập theo từng bài học, ôn tập giữa kì – cuối kì, xem điểm ngay sau khi làm.</p>
+      <div class="huy"><span>📘 Theo sách Kết nối tri thức</span><span>✍️ Nhiều dạng câu tương tác</span><span>⭐ Chấm điểm tự động</span></div>
+      <div style="margin-top:16px"><span class="noibo">Bản lưu hành nội bộ</span></div>
+    </div>
+    <form class="the-vao" id="fVao" autocomplete="on">
+      <h2>Vào học</h2>
+      <label class="o">Họ và tên <input id="iTen" maxlength="60" placeholder="VD: Nguyễn Minh An" autocomplete="name"></label>
+      <label class="o">Lớp <input id="iLop" maxlength="20" placeholder="VD: 4A"></label>
+      <div class="loi" id="loi"></div>
+      <button class="nut" type="submit">Vào học →</button>
+    </form>
+  </div>
+</section>
+<!-- ===== CHỌN MÔN ===== -->
+<section class="man" id="chon">
+  <div class="tren"><button class="lui" data-ve="bia">← Trang bìa</button><div class="ten-hs" id="hs1"></div><div class="gian"></div>
+    <span class="noibo">Bản lưu hành nội bộ</span><div class="teacher"><img src="anh/avatar.jpg" alt="Ảnh"><div class="tinfo"><b>TRƯỜNG TH VÀ THCS <span style="white-space:nowrap">HOÀ CƯỜNG</span></b><span aria-label="Họ và tên"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:1.05em;height:1.05em;vertical-align:-0.17em;margin-right:6px;fill:none;stroke:var(--violet);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>NGUYỄN THỊ HỒNG HẠNH</span><br><span><svg viewBox="0 0 24 24" aria-hidden="true" style="width:1.05em;height:1.05em;vertical-align:-0.17em;margin-right:6px;fill:none;stroke:var(--violet);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.2V16c0 1.6 2.7 3 6 3s6-1.4 6-3v-4.8"/></svg>Giáo viên lớp 3</span><br><span style="white-space:nowrap;font-size:.86em;letter-spacing:-.15px"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:1.05em;height:1.05em;vertical-align:-0.17em;margin-right:6px;fill:none;stroke:var(--violet);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg><a href="mailto:honghanhdn2010@gmail.com">honghanhdn2010@gmail.com</a></span><br><span><svg viewBox="0 0 24 24" aria-hidden="true" style="width:1.05em;height:1.05em;vertical-align:-0.17em;margin-right:6px;fill:none;stroke:var(--violet);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"><path d="M5 3.5h3.5l2 5-2.4 1.6a11 11 0 005.8 5.8l1.6-2.4 5 2V19a2 2 0 01-2 2A17 17 0 013 5.5a2 2 0 012-2z"/></svg><a href="tel:0793665762">0793 665 762</a></span></div></div></div>
+  <main><h2 class="tieu">Chọn môn học</h2><div class="tab-lop" id="tabLop"></div><div class="mon-luoi" id="luoiMon"></div></main>
+</section>
+<!-- ===== DANH SÁCH MÔN ===== -->
+<section class="man" id="dsmon">
+  <div class="tren"><button class="lui" data-ve="chon">← Chọn môn</button><div class="ten-hs" id="hs2"></div><div class="gian"></div>
+    <span class="noibo">Bản lưu hành nội bộ</span><div class="teacher"><img src="anh/avatar.jpg" alt="Ảnh"><div class="tinfo"><b>TRƯỜNG TH VÀ THCS <span style="white-space:nowrap">HOÀ CƯỜNG</span></b><span aria-label="Họ và tên"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:1.05em;height:1.05em;vertical-align:-0.17em;margin-right:6px;fill:none;stroke:var(--violet);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>NGUYỄN THỊ HỒNG HẠNH</span><br><span><svg viewBox="0 0 24 24" aria-hidden="true" style="width:1.05em;height:1.05em;vertical-align:-0.17em;margin-right:6px;fill:none;stroke:var(--violet);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.2V16c0 1.6 2.7 3 6 3s6-1.4 6-3v-4.8"/></svg>Giáo viên lớp 3</span><br><span style="white-space:nowrap;font-size:.86em;letter-spacing:-.15px"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:1.05em;height:1.05em;vertical-align:-0.17em;margin-right:6px;fill:none;stroke:var(--violet);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg><a href="mailto:honghanhdn2010@gmail.com">honghanhdn2010@gmail.com</a></span><br><span><svg viewBox="0 0 24 24" aria-hidden="true" style="width:1.05em;height:1.05em;vertical-align:-0.17em;margin-right:6px;fill:none;stroke:var(--violet);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"><path d="M5 3.5h3.5l2 5-2.4 1.6a11 11 0 005.8 5.8l1.6-2.4 5 2V19a2 2 0 01-2 2A17 17 0 013 5.5a2 2 0 012-2z"/></svg><a href="tel:0793665762">0793 665 762</a></span></div></div></div>
+  <main><div class="dau-mon"><div class="hinh" id="hinhMon"></div><div class="td"><h2 id="tenMon"></h2><div class="thanh"><i id="thMon"></i></div><div class="chi" id="chiMon"></div></div></div>
+    <div id="khungDs"></div></main>
+</section>
+<div class="tb" id="tb" role="status"><button class="dong" aria-label="Đóng" onclick="anTb()">×</button><div class="d1"><div class="diem" id="tbDiem"></div><div><h4 id="tbT"></h4><p id="tbP"></p></div></div><div class="thanh"><i id="tbTh"></i></div></div>
+<footer>Bản lưu hành nội bộ · Phiếu bài tập Online</footer>
+<script>
+const MON=[{"ma": "toan3", "ten": "Toán 3", "hinh": "toan3", "lop": 3, "goc": "", "ds": [{"k": "khoi", "t": "Học kì 1"}, {"k": "bai", "s": "toan3-bai01", "lid": "Toan3_Bai01", "t": "Ôn tập các số đến 1 000", "so": 1}, {"k": "bai", "s": "toan3-bai02", "lid": "Toan3_Bai02", "t": "Ôn tập phép cộng, phép trừ trong phạm vi 1 000", "so": 2}, {"k": "bai", "s": "toan3-bai03", "lid": "Toan3_Bai03", "t": "Tìm thành phần trong phép cộng, phép trừ", "so": 3}, {"k": "bai", "s": "toan3-bai04", "lid": "Toan3_Bai04", "t": "Ôn tập bảng nhân 2; 5, bảng chia 2; 5", "so": 4}, {"k": "bai", "s": "toan3-bai05", "lid": "Toan3_Bai05", "t": "Bảng nhân 3, bảng chia 3", "so": 5}, {"k": "bai", "s": "toan3-bai06", "lid": "Toan3_Bai06", "t": "Bảng nhân 4, bảng chia 4", "so": 6}, {"k": "bai", "s": "toan3-bai07", "lid": "Toan3_Bai07", "t": "Ôn tập hình học và đo lường", "so": 7}, {"k": "bai", "s": "toan3-bai08", "lid": "Toan3_Bai08", "t": "Luyện tập chung", "so": 8}, {"k": "bai", "s": "toan3-bai09", "lid": "Toan3_Bai09", "t": "Bảng nhân 6, bảng chia 6", "so": 9}, {"k": "bai", "s": "toan3-bai10", "lid": "Toan3_Bai10", "t": "Bảng nhân 7, bảng chia 7", "so": 10}, {"k": "bai", "s": "toan3-bai11", "lid": "Toan3_Bai11", "t": "Bảng nhân 8, bảng chia 8", "so": 11}, {"k": "bai", "s": "toan3-bai12", "lid": "Toan3_Bai12", "t": "Bảng nhân 9, bảng chia 9", "so": 12}, {"k": "bai", "s": "toan3-bai13", "lid": "Toan3_Bai13", "t": "Tìm thành phần trong phép nhân, phép chia", "so": 13}, {"k": "bai", "s": "toan3-bai14", "lid": "Toan3_Bai14", "t": "Một phần mấy", "so": 14}, {"k": "bai", "s": "toan3-bai15", "lid": "Toan3_Bai15", "t": "Luyện tập chung", "so": 15}, {"k": "bai", "s": "toan3-bai16", "lid": "Toan3_Bai16", "t": "Điểm ở giữa, trung điểm của đoạn thẳng", "so": 16}, {"k": "bai", "s": "toan3-bai17", "lid": "Toan3_Bai17", "t": "Hình tròn. Tâm, bán kính, đường kính của hình tròn", "so": 17}, {"k": "bai", "s": "toan3-bai18", "lid": "Toan3_Bai18", "t": "Góc, góc vuông, góc không vuông", "so": 18}, {"k": "bai", "s": "toan3-bai19", "lid": "Toan3_Bai19", "t": "Hình tam giác, hình tứ giác. Hình chữ nhật, hình vuông", "so": 19}, {"k": "bai", "s": "toan3-bai20", "lid": "Toan3_Bai20", "t": "Thực hành vẽ góc vuông, vẽ đường tròn, hình vuông, hình chữ nhật và vẽ trang trí", "so": 20}, {"k": "bai", "s": "toan3-bai21", "lid": "Toan3_Bai21", "t": "Khối lập phương, khối hộp chữ nhật", "so": 21}, {"k": "bai", "s": "toan3-bai22", "lid": "Toan3_Bai22", "t": "Luyện tập chung", "so": 22}, {"k": "on", "t": "Ôn tập giữa học kì 1"}, {"k": "de", "s": "toan3-gk1de1", "lid": "Toan3_GK1De1", "t": "Giữa học kì 1 – Đề 1", "so": "1"}, {"k": "de", "s": "toan3-gk1de2", "lid": "Toan3_GK1De2", "t": "Giữa học kì 1 – Đề 2", "so": "2"}, {"k": "de", "s": "toan3-gk1de3", "lid": "Toan3_GK1De3", "t": "Giữa học kì 1 – Đề 3", "so": "3"}, {"k": "de", "s": "toan3-gk1de4", "lid": "Toan3_GK1De4", "t": "Giữa học kì 1 – Đề 4", "so": "4"}, {"k": "de", "s": "toan3-gk1de5", "lid": "Toan3_GK1De5", "t": "Giữa học kì 1 – Đề 5", "so": "5"}, {"k": "bai", "s": "toan3-bai23", "lid": "Toan3_Bai23", "t": "Nhân số có hai chữ số với số có một chữ số", "so": 23}, {"k": "bai", "s": "toan3-bai24", "lid": "Toan3_Bai24", "t": "Gấp một số lên một số lần", "so": 24}, {"k": "bai", "s": "toan3-bai25", "lid": "Toan3_Bai25", "t": "Phép chia hết, phép chia có dư", "so": 25}, {"k": "bai", "s": "toan3-bai26", "lid": "Toan3_Bai26", "t": "Chia số có hai chữ số cho số có một chữ số", "so": 26}, {"k": "bai", "s": "toan3-bai27", "lid": "Toan3_Bai27", "t": "Giảm một số đi một số lần", "so": 27}, {"k": "bai", "s": "toan3-bai28", "lid": "Toan3_Bai28", "t": "Bài toán giải bằng hai bước tính", "so": 28}, {"k": "bai", "s": "toan3-bai29", "lid": "Toan3_Bai29", "t": "Luyện tập chung", "so": 29}, {"k": "bai", "s": "toan3-bai30", "lid": "Toan3_Bai30", "t": "Mi-li-mét", "so": 30}, {"k": "bai", "s": "toan3-bai31", "lid": "Toan3_Bai31", "t": "Gam", "so": 31}, {"k": "bai", "s": "toan3-bai32", "lid": "Toan3_Bai32", "t": "Mi-li-lít", "so": 32}, {"k": "bai", "s": "toan3-bai33", "lid": "Toan3_Bai33", "t": "Nhiệt độ. Đơn vị đo nhiệt độ", "so": 33}, {"k": "bai", "s": "toan3-bai34", "lid": "Toan3_Bai34", "t": "Thực hành và trải nghiệm với các đơn vị mi-li-mét, gam, mi-li-lít, độ C", "so": 34}, {"k": "bai", "s": "toan3-bai35", "lid": "Toan3_Bai35", "t": "Luyện tập chung", "so": 35}, {"k": "bai", "s": "toan3-bai36", "lid": "Toan3_Bai36", "t": "Nhân số có ba chữ số với số có một chữ số", "so": 36}, {"k": "bai", "s": "toan3-bai37", "lid": "Toan3_Bai37", "t": "Chia số có ba chữ số cho số có một chữ số", "so": 37}, {"k": "bai", "s": "toan3-bai38", "lid": "Toan3_Bai38", "t": "Biểu thức số. Tính giá trị của biểu thức số", "so": 38}, {"k": "bai", "s": "toan3-bai39", "lid": "Toan3_Bai39", "t": "So sánh số lớn gấp mấy lần số bé", "so": 39}, {"k": "bai", "s": "toan3-bai40", "lid": "Toan3_Bai40", "t": "Luyện tập chung", "so": 40}, {"k": "bai", "s": "toan3-bai41", "lid": "Toan3_Bai41", "t": "Ôn tập phép nhân, phép chia trong phạm vi 100, 1 000", "so": 41}, {"k": "bai", "s": "toan3-bai42", "lid": "Toan3_Bai42", "t": "Ôn tập biểu thức số", "so": 42}, {"k": "bai", "s": "toan3-bai43", "lid": "Toan3_Bai43", "t": "Ôn tập hình học và đo lường", "so": 43}, {"k": "bai", "s": "toan3-bai44", "lid": "Toan3_Bai44", "t": "Ôn tập chung", "so": 44}, {"k": "on", "t": "Ôn tập cuối học kì 1"}, {"k": "de", "s": "toan3-ck1de1", "lid": "Toan3_CK1De1", "t": "Cuối học kì 1 – Đề 1", "so": "1"}, {"k": "de", "s": "toan3-ck1de2", "lid": "Toan3_CK1De2", "t": "Cuối học kì 1 – Đề 2", "so": "2"}, {"k": "de", "s": "toan3-ck1de3", "lid": "Toan3_CK1De3", "t": "Cuối học kì 1 – Đề 3", "so": "3"}, {"k": "de", "s": "toan3-ck1de4", "lid": "Toan3_CK1De4", "t": "Cuối học kì 1 – Đề 4", "so": "4"}, {"k": "de", "s": "toan3-ck1de5", "lid": "Toan3_CK1De5", "t": "Cuối học kì 1 – Đề 5", "so": "5"}, {"k": "khoi", "t": "Học kì 2"}, {"k": "bai", "s": "toan3-bai45", "lid": "Toan3_Bai45", "t": "Các số có bốn chữ số. Số 10 000", "so": 45}, {"k": "bai", "s": "toan3-bai46", "lid": "Toan3_Bai46", "t": "So sánh các số trong phạm vi 10 000", "so": 46}, {"k": "bai", "s": "toan3-bai47", "lid": "Toan3_Bai47", "t": "Làm quen với chữ số La Mã", "so": 47}, {"k": "bai", "s": "toan3-bai48", "lid": "Toan3_Bai48", "t": "Làm tròn số đến hàng chục, hàng trăm", "so": 48}, {"k": "bai", "s": "toan3-bai49", "lid": "Toan3_Bai49", "t": "Luyện tập chung", "so": 49}, {"k": "bai", "s": "toan3-bai50", "lid": "Toan3_Bai50", "t": "Chu vi hình tam giác, hình tứ giác, hình chữ nhật, hình vuông", "so": 50}, {"k": "bai", "s": "toan3-bai51", "lid": "Toan3_Bai51", "t": "Diện tích của một hình. Xăng-ti-mét vuông", "so": 51}, {"k": "bai", "s": "toan3-bai52", "lid": "Toan3_Bai52", "t": "Diện tích hình chữ nhật, diện tích hình vuông", "so": 52}, {"k": "bai", "s": "toan3-bai53", "lid": "Toan3_Bai53", "t": "Luyện tập chung", "so": 53}, {"k": "bai", "s": "toan3-bai54", "lid": "Toan3_Bai54", "t": "Phép cộng trong phạm vi 10 000", "so": 54}, {"k": "bai", "s": "toan3-bai55", "lid": "Toan3_Bai55", "t": "Phép trừ trong phạm vi 10 000", "so": 55}, {"k": "bai", "s": "toan3-bai56", "lid": "Toan3_Bai56", "t": "Nhân số có bốn chữ số với số có một chữ số", "so": 56}, {"k": "bai", "s": "toan3-bai57", "lid": "Toan3_Bai57", "t": "Chia số có bốn chữ số cho số có một chữ số", "so": 57}, {"k": "bai", "s": "toan3-bai58", "lid": "Toan3_Bai58", "t": "Luyện tập chung", "so": 58}, {"k": "bai", "s": "toan3-bai59", "lid": "Toan3_Bai59", "t": "Các số có năm chữ số. Số 100 000", "so": 59}, {"k": "bai", "s": "toan3-bai60", "lid": "Toan3_Bai60", "t": "So sánh các số trong phạm vi 100 000", "so": 60}, {"k": "bai", "s": "toan3-bai61", "lid": "Toan3_Bai61", "t": "Làm tròn số đến hàng nghìn, hàng chục nghìn", "so": 61}, {"k": "bai", "s": "toan3-bai62", "lid": "Toan3_Bai62", "t": "Luyện tập chung", "so": 62}, {"k": "on", "t": "Ôn tập giữa học kì 2"}, {"k": "de", "s": "toan3-gk2de1", "lid": "Toan3_GK2De1", "t": "Giữa học kì 2 – Đề 1", "so": "1"}, {"k": "de", "s": "toan3-gk2de2", "lid": "Toan3_GK2De2", "t": "Giữa học kì 2 – Đề 2", "so": "2"}, {"k": "de", "s": "toan3-gk2de3", "lid": "Toan3_GK2De3", "t": "Giữa học kì 2 – Đề 3", "so": "3"}, {"k": "de", "s": "toan3-gk2de4", "lid": "Toan3_GK2De4", "t": "Giữa học kì 2 – Đề 4", "so": "4"}, {"k": "de", "s": "toan3-gk2de5", "lid": "Toan3_GK2De5", "t": "Giữa học kì 2 – Đề 5", "so": "5"}, {"k": "bai", "s": "toan3-bai63", "lid": "Toan3_Bai63", "t": "Phép cộng trong phạm vi 100 000", "so": 63}, {"k": "bai", "s": "toan3-bai64", "lid": "Toan3_Bai64", "t": "Phép trừ trong phạm vi 100 000", "so": 64}, {"k": "bai", "s": "toan3-bai65", "lid": "Toan3_Bai65", "t": "Luyện tập chung", "so": 65}, {"k": "bai", "s": "toan3-bai66", "lid": "Toan3_Bai66", "t": "Xem đồng hồ. Tháng – năm", "so": 66}, {"k": "bai", "s": "toan3-bai67", "lid": "Toan3_Bai67", "t": "Thực hành xem đồng hồ, xem lịch", "so": 67}, {"k": "bai", "s": "toan3-bai68", "lid": "Toan3_Bai68", "t": "Tiền Việt Nam", "so": 68}, {"k": "bai", "s": "toan3-bai69", "lid": "Toan3_Bai69", "t": "Luyện tập chung", "so": 69}, {"k": "bai", "s": "toan3-bai70", "lid": "Toan3_Bai70", "t": "Nhân số có năm chữ số với số có một chữ số", "so": 70}, {"k": "bai", "s": "toan3-bai71", "lid": "Toan3_Bai71", "t": "Chia số có năm chữ số cho số có một chữ số", "so": 71}, {"k": "bai", "s": "toan3-bai72", "lid": "Toan3_Bai72", "t": "Luyện tập chung", "so": 72}, {"k": "bai", "s": "toan3-bai73", "lid": "Toan3_Bai73", "t": "Thu thập, phân loại, ghi chép số liệu. Bảng số liệu", "so": 73}, {"k": "bai", "s": "toan3-bai74", "lid": "Toan3_Bai74", "t": "Khả năng xảy ra của một sự kiện", "so": 74}, {"k": "bai", "s": "toan3-bai75", "lid": "Toan3_Bai75", "t": "Thực hành và trải nghiệm thu thập, phân loại, ghi chép số liệu, đọc bảng số liệu", "so": 75}, {"k": "bai", "s": "toan3-bai76", "lid": "Toan3_Bai76", "t": "Ôn tập các số trong phạm vi 10 000, 100 000", "so": 76}, {"k": "bai", "s": "toan3-bai77", "lid": "Toan3_Bai77", "t": "Ôn tập phép cộng, phép trừ trong phạm vi 100 000", "so": 77}, {"k": "bai", "s": "toan3-bai78", "lid": "Toan3_Bai78", "t": "Ôn tập phép nhân, phép chia trong phạm vi 100 000", "so": 78}, {"k": "bai", "s": "toan3-bai79", "lid": "Toan3_Bai79", "t": "Ôn tập hình học và đo lường", "so": 79}, {"k": "bai", "s": "toan3-bai80", "lid": "Toan3_Bai80", "t": "Ôn tập bảng số liệu, khả năng xảy ra của một sự kiện", "so": 80}, {"k": "bai", "s": "toan3-bai81", "lid": "Toan3_Bai81", "t": "Ôn tập chung", "so": 81}, {"k": "on", "t": "Ôn tập cuối năm"}, {"k": "de", "s": "toan3-cnde1", "lid": "Toan3_CNDe1", "t": "Cuối năm – Đề 1", "so": "1"}, {"k": "de", "s": "toan3-cnde2", "lid": "Toan3_CNDe2", "t": "Cuối năm – Đề 2", "so": "2"}, {"k": "de", "s": "toan3-cnde3", "lid": "Toan3_CNDe3", "t": "Cuối năm – Đề 3", "so": "3"}, {"k": "de", "s": "toan3-cnde4", "lid": "Toan3_CNDe4", "t": "Cuối năm – Đề 4", "so": "4"}, {"k": "de", "s": "toan3-cnde5", "lid": "Toan3_CNDe5", "t": "Cuối năm – Đề 5", "so": "5"}]}];
+const HINH={"toan3": "<svg viewBox=\"0 0 200 130\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"gT3\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#9BE7FF\"/><stop offset=\"1\" stop-color=\"#4D9BFF\"/></linearGradient></defs>\n<rect width=\"200\" height=\"130\" rx=\"18\" fill=\"url(#gT3)\"/><circle cx=\"168\" cy=\"22\" r=\"30\" fill=\"#fff\" opacity=\".18\"/><circle cx=\"18\" cy=\"118\" r=\"34\" fill=\"#fff\" opacity=\".15\"/>\n<rect x=\"22\" y=\"26\" width=\"46\" height=\"46\" rx=\"10\" fill=\"#fff\" transform=\"rotate(-8 45 49)\"/><text x=\"45\" y=\"61\" font-size=\"34\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#FF7A45\" font-family=\"Arial\" transform=\"rotate(-8 45 49)\">+</text>\n<rect x=\"80\" y=\"18\" width=\"46\" height=\"46\" rx=\"10\" fill=\"#fff\" transform=\"rotate(6 103 41)\"/><text x=\"103\" y=\"53\" font-size=\"32\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#6C5CE7\" font-family=\"Arial\" transform=\"rotate(6 103 41)\">×</text>\n<rect x=\"136\" y=\"40\" width=\"46\" height=\"46\" rx=\"10\" fill=\"#fff\" transform=\"rotate(-5 159 63)\"/><text x=\"159\" y=\"75\" font-size=\"30\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#22B573\" font-family=\"Arial\" transform=\"rotate(-5 159 63)\">½</text>\n<polygon points=\"40,118 62,82 84,118\" fill=\"#fff\" opacity=\".85\"/><circle cx=\"118\" cy=\"100\" r=\"20\" fill=\"#fff\"/><text x=\"118\" y=\"108\" font-size=\"22\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#4D9BFF\" font-family=\"Arial\">3</text></svg>"};
+const MA_H='450d566155e190b38a5fb7f594ce9398eca9e90c26d256a935aaec7da331f6a3';
+const hinhMon=(m,h)=>(HINH[m.hinh]||'').replace(/(id="|url\(#)(g[A-Z]\d+)/g,'$1$2'+h);
+const k=s=>String(s||'').toLowerCase().normalize('NFC').replace(/\s+/g,' ').trim();
+const ls={get:(x,d)=>{try{const v=localStorage.getItem(x);return v?JSON.parse(v):d;}catch(e){return d;}},set:(x,v)=>{try{localStorage.setItem(x,JSON.stringify(v));}catch(e){}},del:x=>{try{localStorage.removeItem(x);}catch(e){}}};
+async function bam(s){ const b=new TextEncoder().encode(k(s)); const d=await crypto.subtle.digest('SHA-256',b); return [...new Uint8Array(d)].map(x=>x.toString(16).padStart(2,'0')).join(''); }
+function hs(){ return ls.get('ptbo_hs',null); }
+function datPhien(h){ try{ sessionStorage.setItem('rp_name',h.ten); sessionStorage.setItem('rp_class',h.lop); }catch(e){} }
+function diem(){ const h=hs(); return h?ls.get('ptbo_diem|'+k(h.ten)+'|'+k(h.lop),{}):{}; }
+function trang(lid){ const h=hs(); if(!h) return {}; const dd=diem()[lid]; let st=null; try{ st=JSON.parse(localStorage.getItem('bt_'+lid+'|'+k(h.ten)+'|'+k(h.lop))||'null'); }catch(e){}
+  if(dd) return {xong:1,d:dd.d,n:dd.n||1,lai:!!(st&&st.attemptId&&!st.done)}; if(st&&st.done) return {xong:1}; if(st&&st.attemptId) return {dang:1}; return {}; }
+const fmt=d=>(Math.round(d*10)/10).toString().replace('.',',');
+function tienDo(m){ const it=m.ds.filter(x=>x.k==='bai'||x.k==='de'); let xong=0, tong=0, nd=0; it.forEach(x=>{ const t=trang(x.lid); if(t.xong){ xong++; if(t.d!=null){tong+=t.d; nd++;} } });
+  return {xong, n:it.length, tb:nd?tong/nd:null}; }
+function hien(id){ document.querySelectorAll('.man').forEach(s=>s.classList.toggle('on',s.id===id)); window.scrollTo(0,0); }
+function veHs(){ const h=hs(); const t=h?`Chào ${h.ten}<small>Lớp ${h.lop}</small>`:''; document.getElementById('hs1').innerHTML=t; document.getElementById('hs2').innerHTML=t; }
+function lopChon(){ const ds=[...new Set(MON.map(m=>m.lop))].sort((a,b)=>a-b); let l=ls.get('ptbo_lop',null);
+  if(!ds.includes(l)){ const h=hs(), s=h?k(h.lop):''; const g=s.match(/\d+/);
+    l=(/nụ|mầm|chồi|lá|nhà trẻ|mẫu giáo|mn/.test(s)&&ds.includes(0))?0:g&&ds.includes(+g[0])?+g[0]:(ds.find(x=>x>0)??ds[0]); } return {ds,l}; }
+function moChon(){ veHs(); const {ds,l}=lopChon();
+  document.getElementById('tabLop').innerHTML=ds.map(x=>`<button data-lop="${x}" class="${x===l?'on':''}">${x===0?'Mầm non':'Lớp '+x}</button>`).join('');
+  { const t=document.getElementById('tabLop'), o=t.querySelector('.on'); if(o) t.scrollLeft=Math.max(0,o.offsetLeft-t.offsetLeft-(t.clientWidth-o.offsetWidth)/2); }
+  document.getElementById('luoiMon').innerHTML=MON.filter(m=>m.lop===l).map(m=>{ const p=tienDo(m);
+    return `<button class="mon" data-mon="${m.ma}">${hinhMon(m,'c')}<div class="noi"><h3>${m.ten}</h3><div class="thanh"><i style="width:${Math.round(p.xong/p.n*100)}%"></i></div>
+      <div class="so">Đã làm ${p.xong}/${p.n} phiếu${p.tb!=null?' · Điểm trung bình '+fmt(p.tb):''}</div></div></button>`; }).join('');
+  hien('chon'); }
+function moMon(ma,keo){ const m=MON.find(x=>x.ma===ma); if(!m){ moChon(); return; } veHs();
+  document.getElementById('hinhMon').innerHTML=hinhMon(m,'d'); document.getElementById('tenMon').textContent=m.ten;
+  const p=tienDo(m); document.getElementById('thMon').style.width=Math.round(p.xong/p.n*100)+'%';
+  document.getElementById('chiMon').textContent=`Tiến độ: ${p.xong}/${p.n} phiếu${p.tb!=null?' · Điểm trung bình '+fmt(p.tb):''}`;
+  let tiep=null; for(const x of m.ds){ if((x.k==='bai'||x.k==='de')&&!trang(x.lid).xong){ tiep=x.lid; break; } }
+  let out='', mo=false; const dong=()=>{ if(mo){ out+='</div>'; mo=false; } }, moDs=()=>{ if(!mo){ out+='<div class="ds">'; mo=true; } };
+  for(const x of m.ds){
+    if(x.k==='khoi'){ dong(); out+=`<div class="khoi">${x.t}</div>`; continue; }
+    if(x.k==='on'){ dong(); out+=`<div class="on-tap">📝 ${x.t}</div>`; continue; }
+    moDs(); const t=trang(x.lid), la=x.lid===tiep;
+    const tt=t.xong?(t.d!=null?`<span class="tt nop" title="Điểm cao nhất sau ${t.n||1} lần làm">⭐ Cao nhất ${fmt(t.d)}<small><i class="cham"> · </i>${t.n||1} lần làm</small></span>`:'<span class="tt nop">✓ Đã nộp</span>')+(t.lai?'<span class="tt dang">Đang làm lại</span>':''):t.dang?'<span class="tt dang">Đang làm</span>':la?'<span class="tt tiep">Làm tiếp</span>':'';
+    out+=`<a class="muc ${x.k==='de'?'de':''} ${t.xong?'xong':''} ${la?'tiep':''}" id="m_${x.lid}" href="${m.goc||''}${m.ma}/${x.s}/"><span class="so${x.nh&&x.nh.length>2?' nho':''}">${x.nh||(x.k==='de'?'Đề '+x.so:x.so)}</span><span class="ten">${x.k==='de'||m.tenrieng?x.t:'Bài '+x.so+'. '+x.t}</span>${tt?'<span class="tts">'+tt+'</span>':''}</a>`; }
+  dong(); document.getElementById('khungDs').innerHTML=out; hien('dsmon');
+  if(keo){ const el=document.getElementById('m_'+keo)||document.getElementById('m_'+tiep); if(el) setTimeout(()=>el.scrollIntoView({block:'center',behavior:'smooth'}),120); } }
+let hTb=0; function anTb(){ document.getElementById('tb').classList.remove('hien'); }
+function thongBao(){ const kq=ls.get('ptbo_kq',null); if(!kq) return null; ls.del('ptbo_kq'); if(Date.now()-kq.t>6*3600e3) return null;
+  const m=MON.find(x=>x.ma===kq.mon); if(!m) return null; const p=tienDo(m);
+  document.getElementById('tbDiem').innerHTML=`<b>${fmt(kq.d)}</b><small>điểm</small>`;
+  document.getElementById('tbT').textContent='Hoàn thành: '+kq.ten;
+  const them=kq.lan>1?(kq.ky?` · 🎉 Điểm cao nhất mới (lần ${kq.lan})`:` · Điểm cao nhất vẫn là ${fmt(kq.cao)} (lần ${kq.lan})`):'';
+  document.getElementById('tbP').textContent=`Đúng ${kq.dung}/${kq.tong} ${kq.don||'câu'}${them} · Tiến độ ${m.ten}: ${p.xong}/${p.n} phiếu`;
+  document.getElementById('tbTh').style.width=Math.round(p.xong/p.n*100)+'%';
+  const tb=document.getElementById('tb'); tb.style.borderColor=kq.d>=8?'#7BD9A6':kq.d>=5?'#FFC942':'#F39AB6';
+  document.getElementById('tbDiem').style.background=kq.d>=8?'linear-gradient(135deg,#3ED598,#1FB463)':kq.d>=5?'linear-gradient(135deg,#FFC942,#FF9A3D)':'linear-gradient(135deg,#FF8DA1,#FF5A6E)';
+  setTimeout(()=>tb.classList.add('hien'),250); clearTimeout(hTb); hTb=setTimeout(anTb,9000); return kq.lid; }
+function dieuHuong(){ const h=hs(); const r=location.hash.replace(/^#/,'');
+  if(!h||!h.ok){ document.getElementById('iTen').value=h?h.ten:''; document.getElementById('iLop').value=h?h.lop:''; hien('bia'); return; }
+  datPhien(h);
+  if(r.startsWith('mon/')){ const lid=thongBao(); moMon(r.slice(4),lid); return; }
+  if(r==='bia'){ document.getElementById('iTen').value=h.ten; document.getElementById('iLop').value=h.lop; hien('bia'); return; }
+  moChon(); }
+document.getElementById('fVao').onsubmit=async e=>{ e.preventDefault(); const ten=document.getElementById('iTen').value.replace(/\s+/g,' ').trim(),
+  lop=document.getElementById('iLop').value.replace(/\s+/g,' ').trim(), L=document.getElementById('loi');
+  if(!ten){ L.textContent='Em hãy ghi họ và tên.'; document.getElementById('iTen').focus(); return; }
+  if(!lop){ L.textContent='Em hãy ghi lớp.'; document.getElementById('iLop').focus(); return; }
+  L.textContent=''; ls.set('ptbo_hs',{ten,lop,ok:1}); datPhien({ten,lop});
+  if(location.hash==='#chon') dieuHuong(); else location.hash='chon'; };
+document.querySelectorAll('[data-ve]').forEach(b=>b.onclick=()=>{ const v=b.dataset.ve;
+  if(v==='bia'){ const h=hs(); if(h) ls.set('ptbo_hs',{ten:h.ten,lop:h.lop,ok:0}); location.hash='bia'; } else location.hash=v; });
+document.getElementById('tabLop').onclick=e=>{ const b=e.target.closest('button'); if(b){ ls.set('ptbo_lop',+b.dataset.lop); moChon(); } };
+document.getElementById('luoiMon').onclick=e=>{ const b=e.target.closest('.mon'); if(b) location.hash='mon/'+b.dataset.mon; };
+window.addEventListener('hashchange',dieuHuong); window.addEventListener('pageshow',e=>{ if(e.persisted) dieuHuong(); });
+dieuHuong();
+/* gửi tiếp kết quả còn trong hộp thư đi */
+(function(){ const K='hopthu_ketqua_v1'; const o=ls.get(K,{}); Object.keys(o).forEach((id,i)=>{ const it=o[id]; if(!it||!it.u||!it.b) return;
+  setTimeout(()=>fetch(it.u,{method:'POST',body:it.b}).then(r=>r.json()).then(j=>{ if(j&&j.ok){ const p=ls.get(K,{}); delete p[id]; ls.set(K,p); } }).catch(()=>{}),800+i*1500); }); })();
+</script>
+</body></html>

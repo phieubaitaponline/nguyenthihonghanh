@@ -1,0 +1,742 @@
+[
+ {
+  "ma": "toan3",
+  "ten": "Toán 3",
+  "hinh": "toan3",
+  "lop": 3,
+  "goc": "",
+  "ds": [
+   {
+    "k": "khoi",
+    "t": "Học kì 1"
+   },
+   {
+    "k": "bai",
+    "s": "toan3-bai01",
+    "lid": "Toan3_Bai01",
+    "t": "Ôn tập các số đến 1 000",
+    "so": 1
+   },
+   {
+    "k": "bai",
+    "s": "toan3-bai02",
+    "lid": "Toan3_Bai02",
+    "t": "Ôn tập phép cộng, phép trừ trong phạm vi 1 000",
+    "so": 2
+   },
+   {
+    "k": "bai",
+    "s": "toan3-bai03",
+    "lid": "Toan3_Bai03",
+    "t": "Tìm thành phần trong phép cộng, phép trừ",
+    "so": 3
+   },
+   {
+    "k": "bai",
+    "s": "toan3-bai04",
+    "lid": "Toan3_Bai04",
+    "t": "Ôn tập bảng nhân 2; 5, bảng chia 2; 5",
+    "so": 4
+   },
+   {
+    "k": "bai",
+    "s": "toan3-bai05",
+    "lid": "Toan3_Bai05",
+    "t": "Bảng nhân 3, bảng chia 3",
+    "so": 5
+   },
+   {
+    "k": "bai",
+    "s": "toan3-bai06",
+    "lid": "Toan3_Bai06",
+    "t": "Bảng nhân 4, bảng chia 4",
+    "so": 6
+   },
+   {
+    "k": "bai",
+    "s": "toan3-bai07",
+    "lid": "Toan3_Bai07",
+    "t": "Ôn tập hình học và đo lường",
+    "so": 7
+   },
+   {
+    "k": "bai",
+    "s": "toan3-bai08",
+    "lid": "Toan3_Bai08",
+    "t": "Luyện tập chung",
+    "so": 8
+   },
+   {
+    "k": "bai",
+    "s": "toan3-bai09",
+    "lid": "Toan3_Bai09",
+    "t": "Bảng nhân 6, bảng chia 6",
+    "so": 9
+   },
+   {
+    "k": "bai",
+    "s": "toan3-bai10",
+    "lid": "Toan3_Bai10",
+    "t": "Bảng nhân 7, bảng chia 7",
+    "so": 10
+   },
+   {
+    "k": "bai",
+    "s": "toan3-bai11",
+    "lid": "Toan3_Bai11",
+    "t": "Bảng nhân 8, bảng chia 8",
+    "so": 11
+   },
+   {
+    "k": "bai",
+    "s": "toan3-bai12",
+    "lid": "Toan3_Bai12",
+    "t": "Bảng nhân 9, bảng chia 9",
+    "so": 12
+   },
+   {
+    "k": "bai",
+    "s": "toan3-bai13",
+    "lid": "Toan3_Bai13",
+    "t": "Tìm thành phần trong phép nhân, phép chia",
+    "so": 13
+   },
+   {
+    "k": "bai",
+    "s": "toan3-bai14",
+    "lid": "Toan3_Bai14",
+    "t": "Một phần mấy",
+    "so": 14
+   },
+   {
+    "k": "bai",
+    "s": "toan3-bai15",
+    "lid": "Toan3_Bai15",
+    "t": "Luyện tập chung",
+    "so": 15
+   },
+   {
+    "k": "bai",
+    "s": "toan3-bai16",
+    "lid": "Toan3_Bai16",
+    "t": "Điểm ở giữa, trung điểm của đoạn thẳng",
+    "so": 16
+   },
+   {
+    "k": "bai",
+    "s": "toan3-bai17",
+    "lid": "Toan3_Bai17",
+    "t": "Hình tròn. Tâm, bán kính, đường kính của hình tròn",
+    "so": 17
+   },
+   {
+    "k": "bai",
+    "s": "toan3-bai18",
+    "lid": "Toan3_Bai18",
+    "t": "Góc, góc vuông, góc không vuông",
+    "so": 18
+   },
+   {
+    "k": "bai",
+    "s": "toan3-bai19",
+    "lid": "Toan3_Bai19",
+    "t": "Hình tam giác, hình tứ giác. Hình chữ nhật, hình vuông",
+    "so": 19
+   },
+   {
+    "k": "bai",
+    "s": "toan3-bai20",
+    "lid": "Toan3_Bai20",
+    "t": "Thực hành vẽ góc vuông, vẽ đường tròn, hình vuông, hình chữ nhật và vẽ trang trí",
+    "so": 20
+   },
+   {
+    "k": "bai",
+    "s": "toan3-bai21",
+    "lid": "Toan3_Bai21",
+    "t": "Khối lập phương, khối hộp chữ nhật",
+    "so": 21
+   },
+   {
+    "k": "bai",
+    "s": "toan3-bai22",
+    "lid": "Toan3_Bai22",
+    "t": "Luyện tập chung",
+    "so": 22
+   },
+   {
+    "k": "on",
+    "t": "Ôn tập giữa học kì 1"
+   },
+   {
+    "k": "de",
+    "s": "toan3-gk1de1",
+    "lid": "Toan3_GK1De1",
+    "t": "Giữa học kì 1 – Đề 1",
+    "so": "1"
+   },
+   {
+    "k": "de",
+    "s": "toan3-gk1de2",
+    "lid": "Toan3_GK1De2",
+    "t": "Giữa học kì 1 – Đề 2",
+    "so": "2"
+   },
+   {
+    "k": "de",
+    "s": "toan3-gk1de3",
+    "lid": "Toan3_GK1De3",
+    "t": "Giữa học kì 1 – Đề 3",
+    "so": "3"
+   },
+   {
+    "k": "de",
+    "s": "toan3-gk1de4",
+    "lid": "Toan3_GK1De4",
+    "t": "Giữa học kì 1 – Đề 4",
+    "so": "4"
+   },
+   {
+    "k": "de",
+    "s": "toan3-gk1de5",
+    "lid": "Toan3_GK1De5",
+    "t": "Giữa học kì 1 – Đề 5",
+    "so": "5"
+   },
+   {
+    "k": "bai",
+    "s": "toan3-bai23",
+    "lid": "Toan3_Bai23",
+    "t": "Nhân số có hai chữ số với số có một chữ số",
+    "so": 23
+   },
+   {
+    "k": "bai",
+    "s": "toan3-bai24",
+    "lid": "Toan3_Bai24",
+    "t": "Gấp một số lên một số lần",
+    "so": 24
+   },
+   {
+    "k": "bai",
+    "s": "toan3-bai25",
+    "lid": "Toan3_Bai25",
+    "t": "Phép chia hết, phép chia có dư",
+    "so": 25
+   },
+   {
+    "k": "bai",
+    "s": "toan3-bai26",
+    "lid": "Toan3_Bai26",
+    "t": "Chia số có hai chữ số cho số có một chữ số",
+    "so": 26
+   },
+   {
+    "k": "bai",
+    "s": "toan3-bai27",
+    "lid": "Toan3_Bai27",
+    "t": "Giảm một số đi một số lần",
+    "so": 27
+   },
+   {
+    "k": "bai",
+    "s": "toan3-bai28",
+    "lid": "Toan3_Bai28",
+    "t": "Bài toán giải bằng hai bước tính",
+    "so": 28
+   },
+   {
+    "k": "bai",
+    "s": "toan3-bai29",
+    "lid": "Toan3_Bai29",
+    "t": "Luyện tập chung",
+    "so": 29
+   },
+   {
+    "k": "bai",
+    "s": "toan3-bai30",
+    "lid": "Toan3_Bai30",
+    "t": "Mi-li-mét",
+    "so": 30
+   },
+   {
+    "k": "bai",
+    "s": "toan3-bai31",
+    "lid": "Toan3_Bai31",
+    "t": "Gam",
+    "so": 31
+   },
+   {
+    "k": "bai",
+    "s": "toan3-bai32",
+    "lid": "Toan3_Bai32",
+    "t": "Mi-li-lít",
+    "so": 32
+   },
+   {
+    "k": "bai",
+    "s": "toan3-bai33",
+    "lid": "Toan3_Bai33",
+    "t": "Nhiệt độ. Đơn vị đo nhiệt độ",
+    "so": 33
+   },
+   {
+    "k": "bai",
+    "s": "toan3-bai34",
+    "lid": "Toan3_Bai34",
+    "t": "Thực hành và trải nghiệm với các đơn vị mi-li-mét, gam, mi-li-lít, độ C",
+    "so": 34
+   },
+   {
+    "k": "bai",
+    "s": "toan3-bai35",
+    "lid": "Toan3_Bai35",
+    "t": "Luyện tập chung",
+    "so": 35
+   },
+   {
+    "k": "bai",
+    "s": "toan3-bai36",
+    "lid": "Toan3_Bai36",
+    "t": "Nhân số có ba chữ số với số có một chữ số",
+    "so": 36
+   },
+   {
+    "k": "bai",
+    "s": "toan3-bai37",
+    "lid": "Toan3_Bai37",
+    "t": "Chia số có ba chữ số cho số có một chữ số",
+    "so": 37
+   },
+   {
+    "k": "bai",
+    "s": "toan3-bai38",
+    "lid": "Toan3_Bai38",
+    "t": "Biểu thức số. Tính giá trị của biểu thức số",
+    "so": 38
+   },
+   {
+    "k": "bai",
+    "s": "toan3-bai39",
+    "lid": "Toan3_Bai39",
+    "t": "So sánh số lớn gấp mấy lần số bé",
+    "so": 39
+   },
+   {
+    "k": "bai",
+    "s": "toan3-bai40",
+    "lid": "Toan3_Bai40",
+    "t": "Luyện tập chung",
+    "so": 40
+   },
+   {
+    "k": "bai",
+    "s": "toan3-bai41",
+    "lid": "Toan3_Bai41",
+    "t": "Ôn tập phép nhân, phép chia trong phạm vi 100, 1 000",
+    "so": 41
+   },
+   {
+    "k": "bai",
+    "s": "toan3-bai42",
+    "lid": "Toan3_Bai42",
+    "t": "Ôn tập biểu thức số",
+    "so": 42
+   },
+   {
+    "k": "bai",
+    "s": "toan3-bai43",
+    "lid": "Toan3_Bai43",
+    "t": "Ôn tập hình học và đo lường",
+    "so": 43
+   },
+   {
+    "k": "bai",
+    "s": "toan3-bai44",
+    "lid": "Toan3_Bai44",
+    "t": "Ôn tập chung",
+    "so": 44
+   },
+   {
+    "k": "on",
+    "t": "Ôn tập cuối học kì 1"
+   },
+   {
+    "k": "de",
+    "s": "toan3-ck1de1",
+    "lid": "Toan3_CK1De1",
+    "t": "Cuối học kì 1 – Đề 1",
+    "so": "1"
+   },
+   {
+    "k": "de",
+    "s": "toan3-ck1de2",
+    "lid": "Toan3_CK1De2",
+    "t": "Cuối học kì 1 – Đề 2",
+    "so": "2"
+   },
+   {
+    "k": "de",
+    "s": "toan3-ck1de3",
+    "lid": "Toan3_CK1De3",
+    "t": "Cuối học kì 1 – Đề 3",
+    "so": "3"
+   },
+   {
+    "k": "de",
+    "s": "toan3-ck1de4",
+    "lid": "Toan3_CK1De4",
+    "t": "Cuối học kì 1 – Đề 4",
+    "so": "4"
+   },
+   {
+    "k": "de",
+    "s": "toan3-ck1de5",
+    "lid": "Toan3_CK1De5",
+    "t": "Cuối học kì 1 – Đề 5",
+    "so": "5"
+   },
+   {
+    "k": "khoi",
+    "t": "Học kì 2"
+   },
+   {
+    "k": "bai",
+    "s": "toan3-bai45",
+    "lid": "Toan3_Bai45",
+    "t": "Các số có bốn chữ số. Số 10 000",
+    "so": 45
+   },
+   {
+    "k": "bai",
+    "s": "toan3-bai46",
+    "lid": "Toan3_Bai46",
+    "t": "So sánh các số trong phạm vi 10 000",
+    "so": 46
+   },
+   {
+    "k": "bai",
+    "s": "toan3-bai47",
+    "lid": "Toan3_Bai47",
+    "t": "Làm quen với chữ số La Mã",
+    "so": 47
+   },
+   {
+    "k": "bai",
+    "s": "toan3-bai48",
+    "lid": "Toan3_Bai48",
+    "t": "Làm tròn số đến hàng chục, hàng trăm",
+    "so": 48
+   },
+   {
+    "k": "bai",
+    "s": "toan3-bai49",
+    "lid": "Toan3_Bai49",
+    "t": "Luyện tập chung",
+    "so": 49
+   },
+   {
+    "k": "bai",
+    "s": "toan3-bai50",
+    "lid": "Toan3_Bai50",
+    "t": "Chu vi hình tam giác, hình tứ giác, hình chữ nhật, hình vuông",
+    "so": 50
+   },
+   {
+    "k": "bai",
+    "s": "toan3-bai51",
+    "lid": "Toan3_Bai51",
+    "t": "Diện tích của một hình. Xăng-ti-mét vuông",
+    "so": 51
+   },
+   {
+    "k": "bai",
+    "s": "toan3-bai52",
+    "lid": "Toan3_Bai52",
+    "t": "Diện tích hình chữ nhật, diện tích hình vuông",
+    "so": 52
+   },
+   {
+    "k": "bai",
+    "s": "toan3-bai53",
+    "lid": "Toan3_Bai53",
+    "t": "Luyện tập chung",
+    "so": 53
+   },
+   {
+    "k": "bai",
+    "s": "toan3-bai54",
+    "lid": "Toan3_Bai54",
+    "t": "Phép cộng trong phạm vi 10 000",
+    "so": 54
+   },
+   {
+    "k": "bai",
+    "s": "toan3-bai55",
+    "lid": "Toan3_Bai55",
+    "t": "Phép trừ trong phạm vi 10 000",
+    "so": 55
+   },
+   {
+    "k": "bai",
+    "s": "toan3-bai56",
+    "lid": "Toan3_Bai56",
+    "t": "Nhân số có bốn chữ số với số có một chữ số",
+    "so": 56
+   },
+   {
+    "k": "bai",
+    "s": "toan3-bai57",
+    "lid": "Toan3_Bai57",
+    "t": "Chia số có bốn chữ số cho số có một chữ số",
+    "so": 57
+   },
+   {
+    "k": "bai",
+    "s": "toan3-bai58",
+    "lid": "Toan3_Bai58",
+    "t": "Luyện tập chung",
+    "so": 58
+   },
+   {
+    "k": "bai",
+    "s": "toan3-bai59",
+    "lid": "Toan3_Bai59",
+    "t": "Các số có năm chữ số. Số 100 000",
+    "so": 59
+   },
+   {
+    "k": "bai",
+    "s": "toan3-bai60",
+    "lid": "Toan3_Bai60",
+    "t": "So sánh các số trong phạm vi 100 000",
+    "so": 60
+   },
+   {
+    "k": "bai",
+    "s": "toan3-bai61",
+    "lid": "Toan3_Bai61",
+    "t": "Làm tròn số đến hàng nghìn, hàng chục nghìn",
+    "so": 61
+   },
+   {
+    "k": "bai",
+    "s": "toan3-bai62",
+    "lid": "Toan3_Bai62",
+    "t": "Luyện tập chung",
+    "so": 62
+   },
+   {
+    "k": "on",
+    "t": "Ôn tập giữa học kì 2"
+   },
+   {
+    "k": "de",
+    "s": "toan3-gk2de1",
+    "lid": "Toan3_GK2De1",
+    "t": "Giữa học kì 2 – Đề 1",
+    "so": "1"
+   },
+   {
+    "k": "de",
+    "s": "toan3-gk2de2",
+    "lid": "Toan3_GK2De2",
+    "t": "Giữa học kì 2 – Đề 2",
+    "so": "2"
+   },
+   {
+    "k": "de",
+    "s": "toan3-gk2de3",
+    "lid": "Toan3_GK2De3",
+    "t": "Giữa học kì 2 – Đề 3",
+    "so": "3"
+   },
+   {
+    "k": "de",
+    "s": "toan3-gk2de4",
+    "lid": "Toan3_GK2De4",
+    "t": "Giữa học kì 2 – Đề 4",
+    "so": "4"
+   },
+   {
+    "k": "de",
+    "s": "toan3-gk2de5",
+    "lid": "Toan3_GK2De5",
+    "t": "Giữa học kì 2 – Đề 5",
+    "so": "5"
+   },
+   {
+    "k": "bai",
+    "s": "toan3-bai63",
+    "lid": "Toan3_Bai63",
+    "t": "Phép cộng trong phạm vi 100 000",
+    "so": 63
+   },
+   {
+    "k": "bai",
+    "s": "toan3-bai64",
+    "lid": "Toan3_Bai64",
+    "t": "Phép trừ trong phạm vi 100 000",
+    "so": 64
+   },
+   {
+    "k": "bai",
+    "s": "toan3-bai65",
+    "lid": "Toan3_Bai65",
+    "t": "Luyện tập chung",
+    "so": 65
+   },
+   {
+    "k": "bai",
+    "s": "toan3-bai66",
+    "lid": "Toan3_Bai66",
+    "t": "Xem đồng hồ. Tháng – năm",
+    "so": 66
+   },
+   {
+    "k": "bai",
+    "s": "toan3-bai67",
+    "lid": "Toan3_Bai67",
+    "t": "Thực hành xem đồng hồ, xem lịch",
+    "so": 67
+   },
+   {
+    "k": "bai",
+    "s": "toan3-bai68",
+    "lid": "Toan3_Bai68",
+    "t": "Tiền Việt Nam",
+    "so": 68
+   },
+   {
+    "k": "bai",
+    "s": "toan3-bai69",
+    "lid": "Toan3_Bai69",
+    "t": "Luyện tập chung",
+    "so": 69
+   },
+   {
+    "k": "bai",
+    "s": "toan3-bai70",
+    "lid": "Toan3_Bai70",
+    "t": "Nhân số có năm chữ số với số có một chữ số",
+    "so": 70
+   },
+   {
+    "k": "bai",
+    "s": "toan3-bai71",
+    "lid": "Toan3_Bai71",
+    "t": "Chia số có năm chữ số cho số có một chữ số",
+    "so": 71
+   },
+   {
+    "k": "bai",
+    "s": "toan3-bai72",
+    "lid": "Toan3_Bai72",
+    "t": "Luyện tập chung",
+    "so": 72
+   },
+   {
+    "k": "bai",
+    "s": "toan3-bai73",
+    "lid": "Toan3_Bai73",
+    "t": "Thu thập, phân loại, ghi chép số liệu. Bảng số liệu",
+    "so": 73
+   },
+   {
+    "k": "bai",
+    "s": "toan3-bai74",
+    "lid": "Toan3_Bai74",
+    "t": "Khả năng xảy ra của một sự kiện",
+    "so": 74
+   },
+   {
+    "k": "bai",
+    "s": "toan3-bai75",
+    "lid": "Toan3_Bai75",
+    "t": "Thực hành và trải nghiệm thu thập, phân loại, ghi chép số liệu, đọc bảng số liệu",
+    "so": 75
+   },
+   {
+    "k": "bai",
+    "s": "toan3-bai76",
+    "lid": "Toan3_Bai76",
+    "t": "Ôn tập các số trong phạm vi 10 000, 100 000",
+    "so": 76
+   },
+   {
+    "k": "bai",
+    "s": "toan3-bai77",
+    "lid": "Toan3_Bai77",
+    "t": "Ôn tập phép cộng, phép trừ trong phạm vi 100 000",
+    "so": 77
+   },
+   {
+    "k": "bai",
+    "s": "toan3-bai78",
+    "lid": "Toan3_Bai78",
+    "t": "Ôn tập phép nhân, phép chia trong phạm vi 100 000",
+    "so": 78
+   },
+   {
+    "k": "bai",
+    "s": "toan3-bai79",
+    "lid": "Toan3_Bai79",
+    "t": "Ôn tập hình học và đo lường",
+    "so": 79
+   },
+   {
+    "k": "bai",
+    "s": "toan3-bai80",
+    "lid": "Toan3_Bai80",
+    "t": "Ôn tập bảng số liệu, khả năng xảy ra của một sự kiện",
+    "so": 80
+   },
+   {
+    "k": "bai",
+    "s": "toan3-bai81",
+    "lid": "Toan3_Bai81",
+    "t": "Ôn tập chung",
+    "so": 81
+   },
+   {
+    "k": "on",
+    "t": "Ôn tập cuối năm"
+   },
+   {
+    "k": "de",
+    "s": "toan3-cnde1",
+    "lid": "Toan3_CNDe1",
+    "t": "Cuối năm – Đề 1",
+    "so": "1"
+   },
+   {
+    "k": "de",
+    "s": "toan3-cnde2",
+    "lid": "Toan3_CNDe2",
+    "t": "Cuối năm – Đề 2",
+    "so": "2"
+   },
+   {
+    "k": "de",
+    "s": "toan3-cnde3",
+    "lid": "Toan3_CNDe3",
+    "t": "Cuối năm – Đề 3",
+    "so": "3"
+   },
+   {
+    "k": "de",
+    "s": "toan3-cnde4",
+    "lid": "Toan3_CNDe4",
+    "t": "Cuối năm – Đề 4",
+    "so": "4"
+   },
+   {
+    "k": "de",
+    "s": "toan3-cnde5",
+    "lid": "Toan3_CNDe5",
+    "t": "Cuối năm – Đề 5",
+    "so": "5"
+   }
+  ]
+ }
+]
